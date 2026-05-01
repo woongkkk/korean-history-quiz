@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>한국사 능력검정시험 (심화)</title>
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <div class="header-vibe">
+                <h1>한국사 능력검정</h1>
+                <p class="subtitle">심화 난이도 모의고사</p>
+            </div>
+            <div class="hero-image">
+                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                  <path fill="#4A90E2" d="M47.7,-57.2C59.4,-44.6,65.1,-26.8,66.1,-9.6C67.1,7.5,63.4,24,53.4,36.5C43.4,49,27.1,57.5,9.6,61.4C-7.9,65.3,-26.6,64.6,-40.4,55.1C-54.2,45.6,-63.1,27.3,-66.3,8.4C-69.5,-10.5,-67,-30,-56.3,-43.3C-45.6,-56.6,-26.7,-63.7,-8.4,-64.3C9.9,-64.9,28.2,-59.1,47.7,-57.2Z" transform="translate(100 100)" />
+                  <text x="50%" y="55%" text-anchor="middle" fill="white" font-size="28" font-weight="bold">🇰🇷</text>
+                </svg>
+            </div>
+            <div class="start-info">
+                <p>문항 수: 5문제 (기출 변형 심화)</p>
+                <p>매 문제마다 즉시 정답과 해설을 확인합니다.</p>
+            </div>
+            <button id="start-btn" class="primary-btn ripple">시험 시작하기</button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="screen">
+            <div class="top-bar">
+                <div class="progress-container">
+                    <span id="current-question-num">1</span> / <span id="total-question-num">5</span>
+                </div>
+                <div class="timer">
+                    <span class="icon">⏱️</span>
+                    <span id="time-display">00:00</span>
+                </div>
+            </div>
+            <div class="progress-bar-bg">
+                <div id="progress-bar-fill" class="progress-bar-fill"></div>
+            </div>
+
+            <div class="scroll-area">
+                <div class="question-container">
+                    <h2 id="question-text" class="question-text">문제 로딩중...</h2>
+                    <div id="question-source" class="question-source"></div>
+                </div>
+
+                <div id="options-container" class="options-container">
+                    <!-- Options injected via JS -->
+                </div>
+
+                <!-- Feedback Container (Hidden initially) -->
+                <div id="feedback-container" class="feedback-container" style="display: none;">
+                    <div id="feedback-title" class="feedback-title">정답입니다!</div>
+                    <div id="feedback-expl" class="feedback-expl">해설이 들어갑니다.</div>
+                </div>
+            </div>
+
+            <div class="bottom-actions">
+                <button id="check-btn" class="primary-btn" disabled>정답 확인</button>
+                <button id="next-btn" class="primary-btn" style="display: none;">다음 문제</button>
+                <button id="submit-btn" class="primary-btn" style="display: none;">결과 보기</button>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="screen">
+            <div class="result-header">
+                <h2>최종 결과</h2>
+                <div class="score-circle">
+                    <span id="score-display">100</span><span class="small">점</span>
+                </div>
+            </div>
+            <div class="result-summary">
+                <p id="result-message">수고하셨습니다!</p>
+            </div>
+            
+            <button id="restart-btn" class="primary-btn ripple" style="margin-top:auto;">새로운 문제로 다시 풀기</button>
+        </div>
+    </div>
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
